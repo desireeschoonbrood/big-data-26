@@ -1,12 +1,16 @@
 services:
-  mongodb:
-    image: mongo:7
-    container_name: mongodb
+  jupyter:
+    build: .
     ports:
-      - "27017:27017"
+      - "8888:8888"
+      - "4045:4045"
     volumes:
-      - mongo-data:/data/db
-      - ./Data:/data-files:ro 
-
-volumes:
-  mongo-data:
+      - ./data:/app/data
+      - ./notebooks:/app/notebooks
+    environment:
+      - SPARK_DRIVER_MEMORY=4g
+    deploy:
+      resources:
+        limits:
+          memory: 6g
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=''
